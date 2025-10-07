@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Tech - Unit Produksi Siswa</title>
+    <!-- Memuat Tailwind CSS CDN untuk styling cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0D1117', // Latar Belakang Sangat Gelap
+                        'neon-blue': '#06B6D4', // Biru Cyan Terang (Glow)
+                        'accent-blue': '#38BDF8', // Biru Langit (Aksen Sekunder)
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(6, 182, 212, 0.6), 0 0 20px rgba(6, 182, 212, 0.4)',
+                        'neon-sm': '0 0 5px rgba(6, 182, 212, 0.4)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya dasar untuk memastikan latar belakang gelap menyeluruh */
+        body {
+            background-color: #0D1117;
+            color: #E2E8F0; /* Teks putih keabu-abuan untuk kontras */
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Efek glow pada teks penting */
+        .neon-text {
+            text-shadow: 0 0 5px #06B6D4, 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Animasi hover untuk tombol dengan efek glow */
+        .neon-btn {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 5px rgba(6, 182, 212, 0.5);
+            border: 1px solid #06B6D4;
+        }
+
+        .neon-btn:hover {
+            background-color: rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 15px #06B6D4, 0 0 30px rgba(6, 182, 212, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* Styling untuk input dan textarea */
+        .neon-input {
+            background-color: #1a202c; /* Background input lebih gelap */
+            border: 1px solid #475569;
+            color: #E2E8F0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .neon-input:focus {
+            outline: none;
+            border-color: #06B6D4;
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigasi -->
+    <header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-sm shadow-xl shadow-dark-bg/50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-neon-blue neon-text">SMART-TECH </div>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#layanan" class="text-gray-300 hover:text-accent-blue transition duration-300">Layanan</a>
+                <a href="#portofolio" class="text-gray-300 hover:text-accent-blue transition duration-300">Portofolio</a>
+                <a href="#tentang" class="text-gray-300 hover:text-accent-blue transition duration-300">Tentang Kami</a>
+                <a href="#kontak" class="text-gray-300 hover:text-neon-blue transition duration-300">Kontak</a>
+            </div>
+            <!-- Tombol untuk mobile menu (opsional) -->
+            <button class="md:hidden text-gray-300 focus:outline-none">
+                <!-- Ikon Menu Sederhana -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Bagian 1: Hero Section -->
+    <section id="hero" class="py-20 md:py-32 text-center relative overflow-hidden">
+        <!-- Efek Latar Belakang Digital (Placeholder Visual) -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#06B6D4_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="relative container mx-auto px-4 max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight text-white">
+                <span class="neon-text">Inovasi Siswa.</span> <br class="hidden sm:block"> Solusi Teknologi Anda.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                Unit produksi *smart-tech* sekolah kami menyediakan layanan teknis berkualitas, dikerjakan langsung oleh talenta muda terbaik di bidangnya.
+            </p>
+            <a href="#kontak" class="inline-block px-8 py-3 text-lg font-semibold rounded-lg bg-transparent text-neon-blue neon-btn hover:shadow-neon">
+                Mulai Proyek Anda Sekarang →
+            </a>
+        </div>
+    </section>
+
+    <!-- Bagian 2: Layanan Kami -->
+    <section id="layanan" class="py-16 md:py-24 bg-dark-bg/50 border-t border-b border-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white neon-text">Layanan Unggulan Kami</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Kartu Layanan 1: Pengembangan Web -->
+                <div class="p-6 rounded-xl bg-[#141b25] border border-neon-blue/20 shadow-neon-sm hover:shadow-neon transition duration-500">
+                    <div class="text-3xl text-neon-blue mb-4">💻</div>
+                    <h3 class="text-xl font-semibold mb-2 text-accent-blue">Pengembangan Web Modern</h3>
+                    <p class="text-gray-400 text-sm">Pembuatan website perusahaan, e-commerce, atau aplikasi web fungsional menggunakan teknologi terbaru.</p>
+                </div>
+                
+                <!-- Kartu Layanan 2: IT Support -->
+                <div class="p-6 rounded-xl bg-[#141b25] border border-neon-blue/20 shadow-neon-sm hover:shadow-neon transition duration-500">
+                    <div class="text-3xl text-neon-blue mb-4">⚙️</div>
+                    <h3 class="text-xl font-semibold mb-2 text-accent-blue">IT Support & Jaringan</h3>
+                    <p class="text-gray-400 text-sm">Bantuan teknis, perbaikan hardware/software ringan, dan konfigurasi jaringan skala kecil untuk kantor atau sekolah.</p>
+                </div>
+
+                <!-- Kartu Layanan 3: Desain Grafis -->
+                <div class="p-6 rounded-xl bg-[#141b25] border border-neon-blue/20 shadow-neon-sm hover:shadow-neon transition duration-500">
+                    <div class="text-3xl text-neon-blue mb-4">🎨</div>
+                    <h3 class="text-xl font-semibold mb-2 text-accent-blue"></h3>
+                    <p class="text-gray-400 text-sm">Pembuatan logo, desain materi promosi digital, dan editing video sederhana untuk kebutuhan konten.</p>
+                </div
+            
+                <!-- Kartu Layanan 4: IoT & Proyek Khusus -->
+                <div class="p-6 rounded-xl bg-[#141b25] border border-neon-blue/20 shadow-neon-sm hover:shadow-neon transition duration-500">
+                    <div class="text-3xl text-neon-blue mb-4">🤖</div>
+                    <h3 class="text-xl font-semibold mb-2 text-accent-blue">Proyek Smart-Tech Khusus</h3>
+                    <p class="text-gray-400 text-sm">Konsultasi dan implementasi prototipe proyek berbasis IoT (Internet of Things) dan otomatisasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian 3: Portofolio Pilihan -->
+    <section id="portofolio" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white neon-text">Portofolio (Proyek Pilihan)</h2>
+            <p class="text-center text-gray-400 mb-10 max-w-3xl mx-auto">Lihat beberapa hasil kerja terbaik siswa kami yang telah memberikan solusi nyata bagi klien internal maupun eksternal.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Proyek 1 -->
+                <div class="rounded-xl overflow-hidden border border-gray-700/50 hover:border-accent-blue/50 transition duration-300">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center text-accent-blue text-lg font-bold">Mockup Web App (Placeholder)</div>
+                    <div class="p-4 bg-[#1e293b]/50">
+                        <h3 class="text-xl font-semibold text-white mb-1">Sistem Absensi Digital</h3>
+                        <p class="text-sm text-gray-400">Aplikasi berbasis web untuk manajemen kehadiran guru dan siswa di lingkungan sekolah.</p>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="rounded-xl overflow-hidden border border-gray-700/50 hover:border-accent-blue/50 transition duration-300">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center text-accent-blue text-lg font-bold">Desain Logo (Placeholder)</div>
+                    <div class="p-4 bg-[#1e293b]/50">
+                        <h3 class="text-xl font-semibold text-white mb-1">Rebranding Kedai Kopi Lokal</h3>
+                        <p class="text-sm text-gray-400">Pembuatan identitas visual dan aset promosi digital lengkap untuk UMKM lokal.</p>
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="rounded-xl overflow-hidden border border-gray-700/50 hover:border-accent-blue/50 transition duration-300">
+                    <div class="h-48 bg-gray-800 flex items-center justify-center text-accent-blue text-lg font-bold">Jaringan (Placeholder)</div>
+                    <div class="p-4 bg-[#1e293b]/50">
+                        <h3 class="text-xl font-semibold text-white mb-1">Optimasi Jaringan Laboratorium</h3>
+                        <p class="text-sm text-gray-400">Peningkatan stabilitas dan kecepatan koneksi internet pada 30 PC di lab komputer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian 4: Tentang Unit -->
+    <section id="tentang" class="py-16 md:py-24 bg-dark-bg/50 border-t border-b border-gray-800">
+        <div class="container mx-auto px-4 max-w-4xl text-center">
+            <h2 class="text-4xl font-bold mb-6 text-white neon-text">Mendidik Inovator Masa Depan</h2>
+            <p class="text-gray-400 text-lg mb-4">
+                Unit Produksi Smart-Tech didirikan sebagai wadah praktikum nyata bagi siswa jurusan teknologi. Kami bukan hanya menghasilkan produk, tapi juga talenta yang siap kerja.
+            </p>
+            <p class="text-gray-400 text-md">
+                Setiap proyek yang Anda serahkan diawasi oleh guru pembimbing profesional, memastikan standar kualitas dan keamanan tertinggi, sambil memberikan pengalaman kerja berharga bagi siswa.
+            </p>
+        </div>
+    </section>
+
+    <!-- Bagian 5: Kontak & Formulir -->
+    <section id="kontak" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white neon-text">Mulai Diskusi Proyek Anda</h2>
+            
+            <form id="contactForm" class="space-y-6 bg-[#1a202c] p-8 rounded-xl border border-neon-blue/30 shadow-neon-sm">
+                
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-gray-300 mb-1">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" class="w-full p-3 rounded-lg neon-input" required>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email (Untuk Balasan)</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg neon-input" required>
+                </div>
+
+                <div>
+                    <label for="layanan" class="block text-sm font-medium text-gray-300 mb-1">Jenis Layanan yang Diminta</label>
+                    <select id="layanan" name="layanan" class="w-full p-3 rounded-lg neon-input" required>
+                        <option value="">-- Pilih Salah Satu --</option>
+                        <option value="web">Pengembangan Web</option>
+                        <option value="it_support">IT Support / Jaringan</option>
+                        <option value="design">Desain Grafis / Multimedia</option>
+                        <option value="iot">Proyek Smart-Tech / IoT</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="deskripsi" class="block text-sm font-medium text-gray-300 mb-1">Deskripsi Singkat Proyek</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="4" class="w-full p-3 rounded-lg neon-input" required></textarea>
+                </div>
+
+                <div id="formMessage" class="hidden p-3 rounded-lg text-center font-medium"></div>
+
+                <button type="submit" class="w-full px-6 py-3 font-bold rounded-lg bg-transparent text-neon-blue neon-btn">
+                    Kirim Permintaan Proyek
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800 bg-dark-bg/50">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>&copy; 2024 Smart-Tech Solutions. Unit Produksi Resmi Sekolah [Nama Sekolah Anda].</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-neon-blue">Instagram</a>
+                <a href="#" class="hover:text-neon-blue">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Simulasi Pengiriman Formulir -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const messageElement = document.getElementById('formMessage');
+            
+            // Simulasikan loading
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.textContent = 'Mengirim...';
+            submitButton.disabled = true;
+
+            // Simulasi penundaan API/server
+            setTimeout(() => {
+                // Tampilkan pesan sukses
+                messageElement.textContent = '✅ Permintaan Anda berhasil dikirim! Kami akan menghubungi Anda dalam 1x24 jam.';
+                messageElement.className = 'p-3 rounded-lg text-center font-medium bg-green-900 text-green-300 shadow-neon-sm';
+                messageElement.style.display = 'block';
+
+                // Reset tombol dan formulir
+                submitButton.textContent = 'Kirim Permintaan Proyek';
+                submitButton.disabled = false;
+                form.reset();
+
+                // Hilangkan pesan setelah beberapa detik
+                setTimeout(() => {
+                    messageElement.style.display = 'none';
+                }, 8000); 
+
+            }, 2000); // Penundaan 2 detik simulasi
+        });
+    </script>
+</body>
+</html>
